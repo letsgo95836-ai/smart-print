@@ -1,5 +1,7 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART PRINT</title><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://uzxmcpgmulriqnovkpwi.supabase.co; object-src 'none'; base-uri 'none'"><script src="pdf-lib.min.js"></script><link rel="stylesheet" href="ink.css"><body class="start">
-<header><a href="./" title="처음으로"><strong>Smart Print</strong></a><nav id="step">① 파일 선택</nav><button class="alt" id="help" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>사용법</button></header>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART PRINT</title><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://uzxmcpgmulriqnovkpwi.supabase.co; object-src 'none'; base-uri 'none'"><script src="pdf-lib.min.js"></script><link rel="stylesheet" href="store.css"><body class="start">
+<header><a href="./">Smart Print</a>
+<svg class="mark" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-15 50 50)"><rect x="16" y="12" width="53" height="70" rx="7" fill="#00a479"/><path d="M16 27h53M16 40h53M16 53h53M16 66h53" stroke="#cfeb4e" stroke-width="6"/></g><g transform="rotate(9 55 52)"><path d="M38 16H69L87 34V83Q87 90 80 90H38Q31 90 31 83V23Q31 16 38 16" fill="#ffbe42"/><path d="M69 16V34H87" fill="#e44663"/><path d="M43 46H74M43 58H74M43 70H60" stroke="#86203c" stroke-width="6" stroke-linecap="round"/></g></svg>
+<nav id="step">① 파일 선택</nav><div class="support"><b>인쇄 전, PDF를<br>가볍게 정리하세요.</b><button id="help">사용법 보기 ↗</button></div></header>
 <dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">사용법</h2>
 <ol><li><b>PDF를 선택하세요</b>‘PDF 파일 선택’을 누르거나 화면에 파일을 끌어 놓으세요. 암호가 없는 20MB 이하, 50쪽 이하 PDF를 지원합니다.</li>
 <li><b>인쇄할 범위를 정하세요</b>전체라면 비워 두세요. 일부만 필요하면 1-3, 5처럼 입력하고 ‘최적화 실행’을 누르세요.</li>
@@ -7,9 +9,13 @@
 <li><b>결과를 저장하세요</b>원본과 결과를 비교하고 단면 또는 양면을 선택하세요. ‘PDF 저장’을 누른 뒤 내려받은 파일을 열어 인쇄하세요.</li></ol>
 <p>최소 축소 비율을 낮추면 두 쪽이 한 장에 들어갈 수 있지만 글자가 작아집니다. 페이지를 누르면 확대됩니다. ‘설정으로 돌아가기’로 같은 파일을 다시 조정할 수 있습니다.</p>
 <form method="dialog"><button>닫기</button></form></dialog>
-<div id="hero"><div id="intro"><h1>PDF 모아찍기</h1>
-<p>빈 쪽을 빼고 여백을 정리합니다.<br>한 장에 들어가는 두 쪽은 함께 배치합니다.</p>
-<div class="actions"><button id="pick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z" stroke-linejoin="round"/></svg>PDF 파일 선택</button><button class="alt" id="demo">예제 열기</button></div>
-<small>파일을 끌어 놓아도 됩니다.　최대 20MB · 50쪽</small>
-<small class="privacy">PDF는 이 기기에서만 처리합니다.</small></div></div>
+<dialog id="tip"><h2 id="tipTitle"></h2><p id="tipText"></p><form method="dialog"><button>닫기</button></form></dialog>
+<div id="hero"><div id="shortcuts" aria-label="기능별 도움말"></div>
+<h1>시작하기. <span>파일을 선택하거나 예제로 연습하세요.</span></h1>
+<div class="cards">
+<button id="pick"><small>내 문서</small><strong>PDF 파일 선택</strong><span>최대 20MB · 50쪽</span><i></i></button>
+<button id="demo"><small>체험</small><strong>예제 열기</strong><span>3쪽짜리 PDF로 연습하기</span><i></i></button>
+<button id="learn"><small>도움말</small><strong>사용법 살펴보기</strong><span>파일 선택부터 저장까지</span><i></i></button>
+<button id="privacy"><small>개인정보</small><strong>파일 처리 방식</strong><span>내 기기에서만 PDF 처리</span><i></i></button>
+</div><p>PDF를 이 화면에 끌어 놓아도 됩니다.</p></div><script defer src="shortcuts.js"></script>
 <dialog id="zoom"><form method="dialog"><button>닫기</button></form><h3 id="caption"></h3><div id="sheet"></div></dialog><main><article id="left"><section><h3>PDF 선택</h3><button id="drop">PDF 파일을 끌어다 놓거나 클릭해서 선택하세요<br><small>20MB 이하 · 50페이지 이하 · 암호 설정/손상 PDF는 지원하지 않음</small></button><input id="file" type="file" accept="application/pdf,.pdf" hidden><p id="info" role="status"></p><p id="error" role="alert"></p></section><section><label>페이지 범위 (선택 · 비워 두면 전체)<input id="range" placeholder="예: 1-5, 8, 10-12"></label><small>범위 밖 페이지는 분석과 출력에서 제외됩니다.</small></section><section><h3>페이지 미리보기 · 눌러서 확대</h3><div class="thumbs" id="thumbs"></div></section></article><aside id="right"><section><h3>설정 (선택)</h3><label>최소 축소 비율 <b id="sv">90%</b><input id="scale" type="range" min="70" max="100" step="5" value="90"></label><label>가장자리 여백 <b id="mv">15mm</b><input id="margin" type="range" min="5" max="30" step="5" value="15"></label><p>콘텐츠 간격 5mm 고정 · A4</p><label>인쇄 단가 (원, 0~10,000)<input id="price" type="number" min="0" max="10000" placeholder="선택 입력"></label></section><button id="run" disabled>최적화 실행</button><small>PDF는 브라우저에서만 처리합니다. 파일명과 문서 내용은 전송하지 않습니다. 서비스 제공자의 접속 로그가 남을 수 있습니다.<label><input type="checkbox" id="agree"> 용지가 절약된 저장 건수와 절약 장수 집계에 동의합니다 (선택)</label><span id="status" role="status"></span></small></aside></main><script src="config.js"></script><script type="module" src="studio.js?v=5"></script></html>
