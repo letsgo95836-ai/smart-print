@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART PRINT</title><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://uzxmcpgmulriqnovkpwi.supabase.co; object-src 'none'; base-uri 'none'"><script src="pdf-lib.min.js"></script><link rel="stylesheet" href="paper.css"><body class="start">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART PRINT</title><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://uzxmcpgmulriqnovkpwi.supabase.co; object-src 'none'; base-uri 'none'"><script src="pdf-lib.min.js"></script><link rel="stylesheet" href="ink.css"><body class="start">
 <header><a href="./" title="처음으로"><strong>Smart Print</strong></a><nav id="step">① 파일 선택</nav><button class="alt" id="help" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>사용법</button></header>
 <dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">사용법</h2>
 <ol><li><b>PDF를 선택하세요</b>‘PDF 파일 선택’을 누르거나 화면에 파일을 끌어 놓으세요. 암호가 없는 20MB 이하, 50쪽 이하 PDF를 지원합니다.</li>
@@ -7,8 +7,8 @@
 <li><b>결과를 저장하세요</b>원본과 결과를 비교하고 단면 또는 양면을 선택하세요. ‘PDF 저장’을 누른 뒤 내려받은 파일을 열어 인쇄하세요.</li></ol>
 <p>최소 축소 비율을 낮추면 두 쪽이 한 장에 들어갈 수 있지만 글자가 작아집니다. 페이지를 누르면 확대됩니다. ‘설정으로 돌아가기’로 같은 파일을 다시 조정할 수 있습니다.</p>
 <form method="dialog"><button>닫기</button></form></dialog>
-<div id="hero"><div id="intro"><h1>PDF 인쇄 정리</h1>
-<p>빈 쪽을 골라내고, 여백이 넓은 두 쪽은<br>한 장에 모아 인쇄할 수 있어요.</p>
+<div id="hero"><div id="intro"><h1>PDF 모아찍기</h1>
+<p>빈 쪽을 빼고 여백을 정리합니다.<br>한 장에 들어가는 두 쪽은 함께 배치합니다.</p>
 <div class="actions"><button id="pick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z" stroke-linejoin="round"/></svg>PDF 파일 선택</button><button class="alt" id="demo">예제 열기</button></div>
 <small>파일을 끌어 놓아도 됩니다.　최대 20MB · 50쪽</small>
 <small class="privacy">PDF는 이 기기에서만 처리합니다.</small></div></div>
